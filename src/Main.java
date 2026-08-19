@@ -18,6 +18,8 @@ public class Main {
         System.out.println(countoccurrences(numbers2 , 6));
 
         //Question 3
+        int[] numbers = {1, 4, 17, 7, 25, 3, 100};
+        findKLargestele(numbers, 3);
 
         //Question 4
         int[] numbers4 = {5, 4, 3, 2, 1};
@@ -103,7 +105,7 @@ public class Main {
         fibonacci(num);
 
 
-            }
+    }
 
     //Question 1
     public static void longestWords(String[] words) {
@@ -131,6 +133,23 @@ public class Main {
     }
 
     //Question 3
+    //Question 3
+    public static void findKLargestele(int[] array, int k) {
+        for (int i = 0; i < array.length - 1; i++) {
+            for (int j = i + 1; j < array.length; j++) {// here we did sort the arr from largest to smallest
+                if (array[i] < array[j]) {
+                    int temp = array[i];
+                    array[i] = array[j];
+                    array[j] = temp;
+                }
+            }
+        }
+        System.out.println(k + " largest elements of the said array are:");
+        for (int i = 0; i < k; i++) { //we did print the k largest number
+            System.out.print(array[i] + " ");
+        }
+    }
+
 
     //Question 4
     public static void reverseArray(int[] array) {
@@ -173,11 +192,17 @@ public class Main {
             System.out.println("Element not found");
         }
     }
+
     public static void sortArray(int[] array) {
         int i = 0;
         while (i < array.length - 1) {
             if (array[i] > array[i + 1]) {
+                int temp = array[i];
                 array[i] = array[i + 1];
+                array[i + 1] = temp;
+                i = 0;
+            } else {
+                i++;
             }
         }
     }
@@ -235,4 +260,5 @@ public class Main {
             second = next;
         }
     }
+
     }
